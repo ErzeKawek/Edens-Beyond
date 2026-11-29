@@ -1,0 +1,37 @@
+{
+	"schemaVersion": 1,
+	"id": "edenring",
+	"version": "${version}",
+	"name": "EdenRing",
+	"description": "This is an example description! Tell everyone what your mod is about!",
+	"authors": [
+		"Me!"
+	],
+	"contact": {
+		"homepage": "https://fabricmc.net/",
+		"sources": "https://github.com/FabricMC/fabric-example-mod"
+	},
+	"license": "MIT",
+	"icon": "assets/edenring/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+          "net.erzekawek.edenring.EdenRing"
+		],
+		"client": [
+			"net.erzekawek.edenring.client.EdenRingClient"
+		],
+		"fabric-datagen": [
+			"net.erzekawek.edenring.datagen.EdenRingDataGenerator"
+		]
+	},
+	"mixins": [
+		"edenring.mixins.json"
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}

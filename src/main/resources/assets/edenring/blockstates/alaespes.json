@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "half=lower": {
+      "model": "edenring:block/alaespes"
+    },
+    "half=upper": {
+      "model": "edenring:block/empty"
+    }
+  }
+}
