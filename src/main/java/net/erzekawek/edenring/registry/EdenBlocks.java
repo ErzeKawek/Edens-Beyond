@@ -1,15 +1,13 @@
 package net.erzekawek.edenring.registry;
 
+import net.erzekawek.edenring.blocks.AquatusRootsBlock;
 import net.erzekawek.edenring.blocks.EdenPortalBlock;
 import net.erzekawek.edenring.blocks.EdenPortalCenterBlock;
 import net.erzekawek.edenring.blocks.complex.Wood.WoodSet;
 import net.erzekawek.veyl.blocks.VeylDoublePlantBlock;
 import net.erzekawek.veyl.utils.registry.UnifiedRegistry;
 import net.minecraft.tags.BlockTags;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.GrassBlock;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
@@ -29,6 +27,10 @@ public class EdenBlocks {
                     .setId(settings.blockId())
     ));
 
+    public static Block GRAVILITE_BLOCK = UnifiedRegistry.registerBlock(MOD_ID, "gravilite_block", settings -> new RotatedPillarBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.AMETHYST_BLOCK).lightLevel(bs -> 15).setId(settings.blockId())));
+
+    public static Block AQUATUS_BLOCK = UnifiedRegistry.registerBlock(MOD_ID, "aquatus_block", settings -> new RotatedPillarBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS).sound(SoundType.WART_BLOCK).setId(settings.blockId())));
+    public static Block AQUATUS_ROOTS = UnifiedRegistry.registerBlock(MOD_ID, "aquatus_roots", AquatusRootsBlock::new);
     public static final WoodSet AURITIS_MATERIAL = new WoodSet("auritis", MapColor.COLOR_BROWN, MapColor.COLOR_YELLOW);
 
     public static final Block PORTAL_BLOCK = UnifiedRegistry.registerBlock(MOD_ID, "portal_block", EdenPortalBlock::new);

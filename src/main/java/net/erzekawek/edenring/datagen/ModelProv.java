@@ -9,6 +9,7 @@ import net.minecraft.client.data.models.ItemModelGenerators;
 import net.minecraft.client.data.models.MultiVariant;
 import net.minecraft.client.data.models.model.ModelLocationUtils;
 import net.minecraft.client.data.models.model.ModelTemplates;
+import net.minecraft.client.data.models.model.TexturedModel;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Item;
 
@@ -24,6 +25,11 @@ public class ModelProv extends FabricModelProvider {
     public void generateBlockStateModels(BlockModelGenerators blockModelGenerator) {
 
         generateWoodM(blockModelGenerator, EdenBlocks.AURITIS_MATERIAL);
+
+        blockModelGenerator.createAxisAlignedPillarBlock(EdenBlocks.GRAVILITE_BLOCK, TexturedModel.COLUMN);
+        blockModelGenerator.createAxisAlignedPillarBlock(EdenBlocks.AQUATUS_BLOCK, TexturedModel.COLUMN);
+
+        blockModelGenerator.createCrossBlock(EdenBlocks.AQUATUS_BLOCK, BlockModelGenerators.PlantType.NOT_TINTED);
 
         Identifier normal = ModelLocationUtils.getModelLocation(EdenBlocks.EDEN_GRASS_BLOCK);
         MultiVariant variant = BlockModelGenerators.plainVariant(normal);
