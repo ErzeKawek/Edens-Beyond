@@ -12,6 +12,7 @@ public class EdenRingDataGenerator implements DataGeneratorEntrypoint {
 		FabricDataGenerator.Pack pack = fabricDataGenerator.createPack();
 		pack.addProvider(ModelProv::new);
 		pack.addProvider(EdenRegistryProvider::new);
+		pack.addProvider(EdenBlockTagProvider::new);
 	}
 
 	@Override

@@ -21,15 +21,9 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 public class AquatusRootsBlock extends Block {
 
     private static final VoxelShape TOP_SHAPE = box(1, 8, 1, 15, 16, 15);
-    public static final BooleanProperty UP = BlockStateProperties.UP;
 
     public AquatusRootsBlock(Properties props) {
-        super(BlockBehaviour.Properties.ofFullCopy(Blocks.DANDELION).randomTicks());
-    }
-
-    @Override
-    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> stateManager) {
-        stateManager.add(UP);
+        super(BlockBehaviour.Properties.ofFullCopy(Blocks.DANDELION).randomTicks().setId(props.blockId()));
     }
 
     @Override
@@ -44,12 +38,6 @@ public class AquatusRootsBlock extends Block {
             RandomSource random
     ) {
         BlockPos above = pos.above();
-        if (state.getValue(UP)) {
-            if (!level.getBlockState(above).isFaceSturdy(level, above, Direction.DOWN)) {
-                return Blocks.AIR.defaultBlockState();
-            }
-            return state;
-        }
         BlockPos below = pos.below();
         if (!level.getBlockState(above).isFaceSturdy(level, above, Direction.DOWN)
                 || !level.getBlockState(below).isFaceSturdy(level, below, Direction.UP)) {
@@ -60,9 +48,6 @@ public class AquatusRootsBlock extends Block {
 
     @Override
     public void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource randomSource) {
-        if (state.getValue(UP)) {
-            return;
-        }
         int px = pos.getX() + AllPurposeUtility.randRange(-4, 4, randomSource);
         int pz = pos.getZ() + AllPurposeUtility.randRange(-4, 4, randomSource);
         BlockPos repPos = new BlockPos(px, pos.getY() - 1, pz);

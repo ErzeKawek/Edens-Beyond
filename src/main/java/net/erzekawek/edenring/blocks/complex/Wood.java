@@ -4,8 +4,10 @@ import java.util.Arrays;
 import java.util.List;
 
 import net.erzekawek.edenring.EdenRing;
+import net.erzekawek.edenring.blocks.entities.Barrel;
 import net.erzekawek.edenring.blocks.entities.Shelf;
 import net.erzekawek.edenring.blocks.entities.Signs;
+import net.erzekawek.edenring.registry.EdenBlockEntities;
 import net.erzekawek.veyl.utils.registry.UnifiedRegistry;
 import net.fabricmc.fabric.api.item.v1.BlockTransformerHelper;
 import net.fabricmc.fabric.api.object.builder.v1.block.type.BlockSetTypeBuilder;
@@ -14,23 +16,12 @@ import net.fabricmc.fabric.api.registry.FlammableBlockRegistry;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.HangingSignItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.StandingAndWallBlockItem;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.ButtonBlock;
-import net.minecraft.world.level.block.DoorBlock;
-import net.minecraft.world.level.block.FenceBlock;
-import net.minecraft.world.level.block.FenceGateBlock;
-import net.minecraft.world.level.block.LadderBlock;
-import net.minecraft.world.level.block.PressurePlateBlock;
-import net.minecraft.world.level.block.RotatedPillarBlock;
-import net.minecraft.world.level.block.SlabBlock;
-import net.minecraft.world.level.block.SoundType;
-import net.minecraft.world.level.block.StairBlock;
-import net.minecraft.world.level.block.TrapDoorBlock;
+import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockBehaviour.Properties;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
@@ -66,7 +57,13 @@ public class Wood {
         public final Block hangingSign;
         public final Block wallHangingSign;
         public final Block shelf;
-        // public final Block stool;
+        public final Block chest;
+        public final Block craftingTable;
+        public final Block barrel;
+        public final Block composter;
+        // public final Block barStool;
+        // public final Block taburet;
+        // public final Block chair;
         public final List<Block> blocks;
         private final MapColor woodColor;
         private final SoundType logSounds;
@@ -423,6 +420,84 @@ public class Wood {
                                     .cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS)
                     )
             );
+            chest = UnifiedRegistry.registerSpecialBlockItem(
+                    MOD_ID,
+                    baseName + "_chest",
+                    settings -> new ChestBlock(
+                            () -> EdenBlockEntities.CHEST,
+                            SoundEvents.CHEST_OPEN,
+                            SoundEvents.CHEST_CLOSE,
+                            settings.mapColor(planks.defaultMapColor())
+                                    .instrument(NoteBlockInstrument.BASS)
+                                    .strength(2.5F)
+                                    .sound(SoundType.WOOD)
+                                    .ignitedByLava()
+                    ),
+                    (block, id) -> new BlockItem(
+                            block,
+                            new Item.Properties()
+                                    .setId(id.item())
+                                    .useBlockDescriptionPrefix()
+                                    .requiredFeatures(block.requiredFeatures())
+                                    .cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS)
+                    )
+            );
+            craftingTable = UnifiedRegistry.registerSpecialBlockItem(
+                    MOD_ID,
+                    baseName + "_crafting_table",
+                    settings -> new CraftingTableBlock(
+                            settings.mapColor(planks.defaultMapColor())
+                                    .instrument(NoteBlockInstrument.BASS)
+                                    .strength(2.5F)
+                                    .sound(SoundType.WOOD)
+                                    .ignitedByLava()
+                    ),
+                    (block, id) -> new BlockItem(
+                            block,
+                            new Item.Properties()
+                                    .setId(id.item())
+                                    .useBlockDescriptionPrefix()
+                                    .requiredFeatures(block.requiredFeatures())
+                                    .cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS)
+                    )
+            );
+            barrel = UnifiedRegistry.registerSpecialBlockItem(
+                    MOD_ID,
+                    baseName + "_barrel",
+                    settings -> new Barrel(
+                            settings.mapColor(planks.defaultMapColor())
+                                    .instrument(NoteBlockInstrument.BASS)
+                                    .strength(2.5F)
+                                    .sound(SoundType.WOOD)
+                                    .ignitedByLava()
+                    ),
+                    (block, id) -> new BlockItem(
+                            block,
+                            new Item.Properties()
+                                    .setId(id.item())
+                                    .useBlockDescriptionPrefix()
+                                    .requiredFeatures(block.requiredFeatures())
+                                    .cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS)
+                    )
+            );
+            composter = UnifiedRegistry.registerSpecialBlockItem(
+                    MOD_ID,
+                    baseName + "_composter",
+                    settings -> new ComposterBlock(
+                            settings.mapColor(planks.defaultMapColor())
+                                    .strength(0.6F)
+                                    .sound(SoundType.WOOD)
+                                    .ignitedByLava()
+                    ),
+                    (block, id) -> new BlockItem(
+                            block,
+                            new Item.Properties()
+                                    .setId(id.item())
+                                    .useBlockDescriptionPrefix()
+                                    .requiredFeatures(block.requiredFeatures())
+                                    .cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS)
+                    )
+            );
 
             for (Block block : Arrays.asList(log, strippedLog, wood, strippedWood)) {
                 FlammableBlockRegistry.getDefaultInstance().add(block, 5, 5);
@@ -449,7 +524,11 @@ public class Wood {
                     ladder,
                     sign,
                     hangingSign,
-                    shelf
+                    shelf,
+                    chest,
+                    craftingTable,
+                    barrel,
+                    composter
             );
         }
 
