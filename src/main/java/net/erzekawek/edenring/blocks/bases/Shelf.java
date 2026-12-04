@@ -1,16 +1,18 @@
-package net.erzekawek.edenring.blocks.entities;
+package net.erzekawek.edenring.blocks.bases;
 
 import net.erzekawek.edenring.registry.EdenBlockEntities;
 import net.minecraft.core.BlockPos;
-import net.minecraft.world.level.block.BarrelBlock;
-import net.minecraft.world.level.block.entity.BarrelBlockEntity;
+import net.minecraft.world.level.block.ShelfBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.entity.ShelfBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
-public class Barrel extends BarrelBlock {
-    public Barrel(Properties settings) {
-        super(settings);
+public class Shelf extends ShelfBlock {
+
+    public Shelf(Properties settings) {
+        super(settings
+        );
     }
 
     @Override
@@ -18,7 +20,7 @@ public class Barrel extends BarrelBlock {
         return new Entity(pos, state);
     }
 
-    public static class Entity extends BarrelBlockEntity {
+    public static class Entity extends ShelfBlockEntity {
 
         public Entity(BlockPos pos, BlockState state) {
             super(pos, state);
@@ -26,7 +28,7 @@ public class Barrel extends BarrelBlock {
 
         @Override
         public BlockEntityType<?> getType() {
-            return EdenBlockEntities.BARREL;
+            return EdenBlockEntities.SHELF;
         }
 
         @Override

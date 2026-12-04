@@ -1,4 +1,4 @@
-package net.erzekawek.edenring.blocks.entities;
+package net.erzekawek.edenring.blocks.bases;
 
 import net.erzekawek.edenring.registry.EdenBlockEntities;
 import net.minecraft.core.BlockPos;

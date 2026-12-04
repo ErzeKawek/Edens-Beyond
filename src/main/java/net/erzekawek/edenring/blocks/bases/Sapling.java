@@ -8,10 +8,7 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.util.random.WeightedList;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.LevelReader;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.BonemealSource;
-import net.minecraft.world.level.block.SaplingBlock;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.grower.TreeGrower;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.feature.Feature;
@@ -57,7 +54,11 @@ public class Sapling extends SaplingBlock {
         if (state.getValue(STAGE) == 0) {
             world.setBlock(pos, state.cycle(STAGE), Block.UPDATE_NONE);
         } else {
-            this.treeConstructor.get().place(world, world.getChunkSource().getGenerator(), random, pos);
+            world.setBlock(pos, Blocks.AIR.defaultBlockState(), Block.UPDATE_NONE);
+            boolean placed = this.treeConstructor.get().place(world, world.getChunkSource().getGenerator(), random, pos);
+            if (!placed) {
+                world.setBlock(pos, state, Block.UPDATE_NONE);
+            }
         }
     }
 

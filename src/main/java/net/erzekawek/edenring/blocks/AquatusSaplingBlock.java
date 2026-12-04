@@ -1,6 +1,7 @@
 package net.erzekawek.edenring.blocks;
 
 import net.erzekawek.edenring.blocks.bases.Sapling;
+import net.erzekawek.edenring.registry.EdenTags;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.Blocks;
@@ -18,6 +19,6 @@ public class AquatusSaplingBlock extends Sapling {
 
     @Override
     protected boolean mayPlaceOn(BlockState state, BlockGetter world, BlockPos pos) {
-        return state.is(Blocks.SAND) || state.is(Blocks.GRAVEL) || state.is(Blocks.SUSPICIOUS_SAND) || state.is(Blocks.SUSPICIOUS_GRAVEL) || super.mayPlaceOn(state, world, pos);
+        return state.is(EdenTags.AQUATUS_PLACEABLE);
     }
 }

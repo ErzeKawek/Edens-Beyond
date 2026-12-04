@@ -1,11 +1,11 @@
 package net.erzekawek.edenring.registry;
 
 import net.erzekawek.edenring.EdenRing;
-import net.erzekawek.edenring.blocks.entities.Barrel;
-import net.erzekawek.edenring.blocks.entities.Chest;
+import net.erzekawek.edenring.blocks.bases.Barrel;
+import net.erzekawek.edenring.blocks.bases.Chest;
 import net.erzekawek.edenring.blocks.entities.EdenPortalBlockEntity;
-import net.erzekawek.edenring.blocks.entities.Signs.*;
-import net.erzekawek.edenring.blocks.entities.Shelf;
+import net.erzekawek.edenring.blocks.bases.Signs.*;
+import net.erzekawek.edenring.blocks.bases.Shelf;
 import net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;

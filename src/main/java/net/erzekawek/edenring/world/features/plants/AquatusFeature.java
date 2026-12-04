@@ -2,6 +2,7 @@ package net.erzekawek.edenring.world.features.plants;
 
 import com.mojang.serialization.MapCodec;
 import net.erzekawek.edenring.registry.EdenBlocks;
+import net.erzekawek.edenring.registry.EdenTags;
 import net.erzekawek.edenring.world.features.terrain.SmallIslandFeature;
 import net.erzekawek.veyl.utils.AllPurposeUtility;
 import net.erzekawek.veyl.utils.block.PlacementHelper;
@@ -130,7 +131,7 @@ public class AquatusFeature implements Feature {
 	}
 	
 	private boolean isTerrain(BlockState state) {
-		return state.is(Blocks.SAND) || state.is(Blocks.GRAVEL) || state.is(Blocks.DIRT) || state.getBlock() instanceof GrassBlock;
+		return state.is(EdenTags.AQUATUS_PLACEABLE);
 	}
 	
 	private boolean canReplace(BlockState state) {

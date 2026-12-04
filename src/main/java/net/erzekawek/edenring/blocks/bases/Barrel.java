@@ -1,18 +1,16 @@
-package net.erzekawek.edenring.blocks.entities;
+package net.erzekawek.edenring.blocks.bases;
 
 import net.erzekawek.edenring.registry.EdenBlockEntities;
 import net.minecraft.core.BlockPos;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.world.level.block.ChestBlock;
+import net.minecraft.world.level.block.BarrelBlock;
+import net.minecraft.world.level.block.entity.BarrelBlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
-import net.minecraft.world.level.block.entity.ChestBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
-public class Chest extends ChestBlock {
-
-    public Chest(Properties settings) {
-        super(() -> EdenBlockEntities.CHEST, SoundEvents.CHEST_OPEN, SoundEvents.CHEST_CLOSE, settings);
+public class Barrel extends BarrelBlock {
+    public Barrel(Properties settings) {
+        super(settings);
     }
 
     @Override
@@ -20,15 +18,15 @@ public class Chest extends ChestBlock {
         return new Entity(pos, state);
     }
 
-    public static class Entity extends ChestBlockEntity {
+    public static class Entity extends BarrelBlockEntity {
 
         public Entity(BlockPos pos, BlockState state) {
-            super(EdenBlockEntities.CHEST, pos, state);
+            super(pos, state);
         }
 
         @Override
         public BlockEntityType<?> getType() {
-            return EdenBlockEntities.CHEST;
+            return EdenBlockEntities.BARREL;
         }
 
         @Override

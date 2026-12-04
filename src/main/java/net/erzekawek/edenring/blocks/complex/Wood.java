@@ -4,10 +4,7 @@ import java.util.Arrays;
 import java.util.List;
 
 import net.erzekawek.edenring.EdenRing;
-import net.erzekawek.edenring.blocks.entities.Barrel;
-import net.erzekawek.edenring.blocks.entities.Shelf;
-import net.erzekawek.edenring.blocks.entities.Signs;
-import net.erzekawek.edenring.registry.EdenBlockEntities;
+import net.erzekawek.edenring.blocks.bases.*;
 import net.erzekawek.veyl.utils.registry.UnifiedRegistry;
 import net.fabricmc.fabric.api.item.v1.BlockTransformerHelper;
 import net.fabricmc.fabric.api.object.builder.v1.block.type.BlockSetTypeBuilder;
@@ -16,7 +13,6 @@ import net.fabricmc.fabric.api.registry.FlammableBlockRegistry;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.HangingSignItem;
 import net.minecraft.world.item.Item;
@@ -423,10 +419,7 @@ public class Wood {
             chest = UnifiedRegistry.registerSpecialBlockItem(
                     MOD_ID,
                     baseName + "_chest",
-                    settings -> new ChestBlock(
-                            () -> EdenBlockEntities.CHEST,
-                            SoundEvents.CHEST_OPEN,
-                            SoundEvents.CHEST_CLOSE,
+                    settings -> new Chest(
                             settings.mapColor(planks.defaultMapColor())
                                     .instrument(NoteBlockInstrument.BASS)
                                     .strength(2.5F)
@@ -445,7 +438,7 @@ public class Wood {
             craftingTable = UnifiedRegistry.registerSpecialBlockItem(
                     MOD_ID,
                     baseName + "_crafting_table",
-                    settings -> new CraftingTableBlock(
+                    settings -> new CraftingTable(
                             settings.mapColor(planks.defaultMapColor())
                                     .instrument(NoteBlockInstrument.BASS)
                                     .strength(2.5F)

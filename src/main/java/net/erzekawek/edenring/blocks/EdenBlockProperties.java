@@ -7,6 +7,7 @@ import net.minecraft.world.level.block.state.properties.EnumProperty;
 
 public class EdenBlockProperties extends BlockStateProperties {
 
+    public static final EnumProperty<BalloonMushroomStemState> BALLOON_MUSHROOM_STEM = EnumProperty.create("shape", BalloonMushroomStemState.class);
     public static final EnumProperty<EdenPortalState> EDEN_PORTAL = EnumProperty.create("shape", EdenPortalState.class);
     public static final BooleanProperty NATURAL = BooleanProperty.create("natural");
     public static final BooleanProperty[] DIRECTIONS = new BooleanProperty[] {
@@ -51,6 +52,62 @@ public class EdenBlockProperties extends BlockStateProperties {
         @Override
         public String toString() {
             return this.name;
+        }
+    }
+
+    public enum BalloonMushroomStemState implements StringRepresentable {
+        UP("up"),
+        NORTH_SOUTH("north_south"),
+        EAST_WEST("east_west"),
+        THIN("thin"),
+        THIN_TOP("thin_top"),
+        FUR("fur");
+
+        private final String name;
+
+        BalloonMushroomStemState(String name) {
+            this.name = name;
+        }
+
+        @Override
+        public String getSerializedName() {
+            return this.name;
+        }
+
+        @Override
+        public String toString() {
+            return this.name;
+        }
+    }
+
+    public enum PulseTreeState implements StringRepresentable {
+        UP("up", false),
+        NORTH_SOUTH("north_south", false),
+        EAST_WEST("east_west", false),
+        HEAD_BIG("head_big", true),
+        HEAD_MEDIUM("head_medium", true),
+        HEAD_SMALL("head_small", true);
+
+        private final String name;
+        private final boolean natural;
+
+        PulseTreeState(String name, boolean natural) {
+            this.name = name;
+            this.natural = natural;
+        }
+
+        @Override
+        public String getSerializedName() {
+            return this.name;
+        }
+
+        @Override
+        public String toString() {
+            return this.name;
+        }
+
+        public boolean isNatural() {
+            return natural;
         }
     }
 }

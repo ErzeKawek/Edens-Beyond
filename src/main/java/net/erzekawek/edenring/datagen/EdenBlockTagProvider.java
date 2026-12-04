@@ -9,6 +9,7 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.tags.BlockItemTags;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 
 import java.util.Arrays;
 import java.util.concurrent.CompletableFuture;
@@ -27,6 +28,20 @@ public class EdenBlockTagProvider extends FabricTagsProvider.BlockTagsProvider {
         builder(EdenTags.EDEN_NATIVE)
                 .add(
                         EdenBlocks.EDEN_GRASS_BLOCK.properties().blockIdOrThrow()
+                );
+
+        builder(EdenTags.AQUATUS_PLACEABLE)
+                .add(
+                        EdenBlocks.EDEN_GRASS_BLOCK.properties().blockIdOrThrow(),
+                        Blocks.SAND.properties().blockIdOrThrow(),
+                        Blocks.GRAVEL.properties().blockIdOrThrow(),
+                        Blocks.SUSPICIOUS_GRAVEL.properties().blockIdOrThrow(),
+                        Blocks.SUSPICIOUS_SAND.properties().blockIdOrThrow(),
+                        Blocks.GRASS_BLOCK.properties().blockIdOrThrow(),
+                        Blocks.PODZOL.properties().blockIdOrThrow(),
+                        Blocks.DIRT.properties().blockIdOrThrow(),
+                        Blocks.COARSE_DIRT.properties().blockIdOrThrow()
+
                 );
 
         builder(BlockTags.SUPPORTS_VEGETATION).add(

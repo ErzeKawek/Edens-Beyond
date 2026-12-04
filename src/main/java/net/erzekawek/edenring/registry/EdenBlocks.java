@@ -1,16 +1,16 @@
 package net.erzekawek.edenring.registry;
 
-import net.erzekawek.edenring.blocks.AquatusRootsBlock;
-import net.erzekawek.edenring.blocks.AquatusSaplingBlock;
-import net.erzekawek.edenring.blocks.EdenPortalBlock;
-import net.erzekawek.edenring.blocks.EdenPortalCenterBlock;
+import com.google.common.collect.Maps;
+import net.erzekawek.edenring.blocks.*;
 import net.erzekawek.edenring.blocks.complex.Wood.WoodSet;
-import net.erzekawek.edenring.blocks.AquatusOuterLeavesBlock;
+import net.erzekawek.edenring.item.BalloonMushroomBlockItem;
 import net.erzekawek.edenring.world.features.plants.AquatusFeature;
-import net.erzekawek.veyl.blocks.VeylDoublePlantBlock;
+import net.erzekawek.veyl.blocks.CDoublePlantBlock;
+import net.erzekawek.veyl.blocks.CustomCTBlock;
 import net.erzekawek.veyl.utils.registry.UnifiedRegistry;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -18,13 +18,15 @@ import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
 import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 
+import java.util.Map;
+
 import static net.erzekawek.edenring.EdenRing.MOD_ID;
 
 public class EdenBlocks {
 
     public static Block EDEN_GRASS_BLOCK = UnifiedRegistry.registerBlock(MOD_ID, "eden_grass_block", settings -> new GrassBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.GRASS_BLOCK).setId(settings.blockId())));
 
-    public static Block ALAESPES = UnifiedRegistry.registerBlock(MOD_ID, "alaespes", settings -> new VeylDoublePlantBlock(BlockTags.SUPPORTS_VEGETATION,
+    public static Block ALAESPES = UnifiedRegistry.registerBlock(MOD_ID, "alaespes", settings -> new CDoublePlantBlock(BlockTags.SUPPORTS_VEGETATION,
             BlockBehaviour.Properties.of()
                     .sound(SoundType.GRASS)
                     .replaceable()
@@ -78,8 +80,39 @@ public class EdenBlocks {
             )
     );
 
+    public static Block BALLOON_MUSHROOM_BLOCK = UnifiedRegistry.registerSpecialBlockItem(
+            MOD_ID, "balloon_mushroom_block",
+            props -> new CustomCTBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS).setId(props.blockId())),
+            (block, id) -> new BalloonMushroomBlockItem(block, new Item.Properties()
+                    .setId(id.item())
+                    .useBlockDescriptionPrefix()
+                    .requiredFeatures(block.requiredFeatures())));
+
+    public static final Block BALLOON_MUSHROOM_STEM = UnifiedRegistry.registerBlock(MOD_ID, "balloon_mushroom_stem", BalloonMushroomStemBlock::new);
+    public static final Block BALLOON_MUSHROOM_BRANCH = UnifiedRegistry.registerBlock(MOD_ID,"balloon_mushroom_branch", settings -> new BranchBlock(BALLOON_MUSHROOM_STEM.properties().setId(settings.blockId())));
+
     public static final Block PORTAL_BLOCK = UnifiedRegistry.registerBlock(MOD_ID, "portal_block", EdenPortalBlock::new);
     public static final Block PORTAL_CENTER = UnifiedRegistry.registerBlock(MOD_ID,"portal_center", EdenPortalCenterBlock::new);
+
+    public static final Map<DyeColor, Block> MYCOTIC_LANTERN_COLORED = Maps.newEnumMap(DyeColor.class);
+    public static final Map<DyeColor, Block> BALLOON_MUSHROOM_SPOROCARP_COLORED = Maps.newEnumMap(DyeColor.class);
+
+    static {
+        for (int i = 0; i < 16; i++) {
+            DyeColor color = DyeColor.byId(i);
+            Block lantern = UnifiedRegistry.registerBlock(MOD_ID,"mycotic_lantern_" + color.getName(), MycoticLanternBlock::new);
+            MYCOTIC_LANTERN_COLORED.put(color, lantern);
+        }
+
+        for (int i = 0; i < 16; i++) {
+            DyeColor color = DyeColor.byId(i);
+            Block lantern = UnifiedRegistry.registerBlock(MOD_ID,
+                    "balloon_mushroom_sporocarp_" + color.getName(),
+                    settings -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.MUSHROOM_STEM).sound(SoundType.WOOL).setId(settings.blockId()))
+            );
+            BALLOON_MUSHROOM_SPOROCARP_COLORED.put(color, lantern);
+        }
+    }
 
     public static BlockBehaviour.Properties applyLeafSettings(BlockBehaviour.Properties settings) {
         return settings

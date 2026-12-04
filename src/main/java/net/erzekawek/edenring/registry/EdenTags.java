@@ -18,6 +18,11 @@ public class EdenTags {
             EdenRing.of("eden_native")
     );
 
+    public static final TagKey<Block> AQUATUS_PLACEABLE = TagKey.create(
+            Registries.BLOCK,
+            EdenRing.of("aquatus_soils")
+    );
+
     public static final Map<String, TagKey<Item>> LOG_TAGS = new HashMap<>();
     public static final Map<String, TagKey<Item>> STRIPPED_LOG_TAGS = new HashMap<>();
 

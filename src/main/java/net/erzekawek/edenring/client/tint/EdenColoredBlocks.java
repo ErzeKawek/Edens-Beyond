@@ -1,4 +1,4 @@
-package net.erzekawek.edenring.client.renderer;
+package net.erzekawek.edenring.client.tint;
 
 
 import net.erzekawek.edenring.registry.EdenBlocks;

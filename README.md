@@ -1,9 +1,34 @@
-# EdenRing
+# Eden's Beyond
+[![](https://jitpack.io/v/ErzeKawek/Edens-Beyond.svg)](https://jitpack.io/#ErzeKawek/Edens-Beyond)
 
-## Setup
+This Is A Rewrite Of Paulevs Eden Ring Mod for MC 26.x≥
 
-For setup instructions, please see the [Fabric Documentation page](https://docs.fabricmc.net/develop/getting-started/creating-a-project#setting-up) related to the IDE that you are using.
+### Importing:
+* Clone repo
+* Edit gradle.properties if necessary
+* Run command line in folder: gradlew genSources idea (or eclipse)
+* Import project to IDE
 
-## License
+### Building:
+* Clone repo
+* Run command line in folder: gradlew build
+* Mod .jar will be in ./build/libs
 
-This template is available under the CC0 license. Feel free to learn from it and incorporate it in your own projects.
+### Mods Needed:
+* Fabric API
+* Veyl (Included)
+* Veyl Extras (Also Included)
+
+### Contributors
+* ErzeKawek (Main Dev)
+* ChristopherJ123 (Dev)
+* Villhume (Dev)
+* y3z0n (Music)
+* Firel (Music)
+
+
+| Version | Status   |
+|---------|----------|
+| 26.2    | WIP      |
+| 26.3    | WIP      |
+| 26.4    | WIP      |

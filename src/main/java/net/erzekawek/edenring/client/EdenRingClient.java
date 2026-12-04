@@ -1,24 +1,20 @@
 package net.erzekawek.edenring.client;
 
+import net.erzekawek.edenring.client.renderer.BalloonMushroomPlacementPreview;
 import net.erzekawek.edenring.client.renderer.BlockEntitiesRenderer;
-import net.erzekawek.edenring.client.renderer.EdenColoredBlocks;
-import net.erzekawek.edenring.registry.EdenBlocks;
+import net.erzekawek.edenring.client.tint.EdenColoredBlocks;
+import net.erzekawek.edenring.registry.EdenBlockEntities;
 import net.fabricmc.api.ClientModInitializer;
-import net.fabricmc.fabric.api.client.rendering.v1.BlockColorRegistry;
-import net.minecraft.client.color.block.BlockTintSource;
-import net.minecraft.client.renderer.BiomeColors;
-import net.minecraft.client.renderer.block.BlockAndTintGetter;
-import net.minecraft.core.BlockPos;
-import net.minecraft.util.ARGB;
-import net.minecraft.world.level.GrassColor;
-import net.minecraft.world.level.block.state.BlockState;
-
-import java.util.List;
+import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
+import net.minecraft.client.renderer.blockentity.ChestRenderer;
 
 public class EdenRingClient implements ClientModInitializer {
 
     public void onInitializeClient() {
         EdenColoredBlocks.register();
         BlockEntitiesRenderer.initialize();
+        BalloonMushroomPlacementPreview.init();
+
+        BlockEntityRenderers.register(EdenBlockEntities.CHEST, ChestRenderer::new);
     }
 }
