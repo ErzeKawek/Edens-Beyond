@@ -6,14 +6,12 @@ import net.erzekawek.edenring.blocks.BalloonMushroomStemBlock;
 import net.erzekawek.edenring.blocks.BranchBlock;
 import net.erzekawek.edenring.blocks.EdenBlockProperties.*;
 import net.erzekawek.edenring.blocks.complex.Wood;
+import net.erzekawek.edenring.registry.EdenBlocks;
 import net.erzekawek.veyl.datagen.DatagenHelpers;
 import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.MultiVariant;
 import net.minecraft.client.data.models.blockstates.MultiPartGenerator;
-import net.minecraft.client.data.models.model.ModelLocationUtils;
-import net.minecraft.client.data.models.model.ModelTemplate;
-import net.minecraft.client.data.models.model.TextureMapping;
-import net.minecraft.client.data.models.model.TextureSlot;
+import net.minecraft.client.data.models.model.*;
 import net.minecraft.client.renderer.block.dispatch.VariantMutator;
 import net.minecraft.client.resources.model.sprite.Material;
 import net.minecraft.core.Direction;
@@ -125,6 +123,19 @@ public class EdenCustomBlocksHandler {
         DatagenHelpers.createComposter(gen, wood.composter);
         DatagenHelpers.createChest(gen, wood.chest, wood.planks, MOD_ID, wood.baseName + "_chest");
         DatagenHelpers.createLadder(gen, wood.ladder);
+        createBookshelf(gen, wood.bookshelf, wood.planks);
+    }
+
+    public static void createBookshelf(BlockModelGenerators gen, Block bookshelf, Block planks) {
+        TextureMapping textures = new TextureMapping()
+                .put(TextureSlot.SIDE, new Material(ModelLocationUtils.getModelLocation(bookshelf)))
+                .put(TextureSlot.END, new Material(ModelLocationUtils.getModelLocation(planks)));
+
+        Identifier model = ModelTemplates.CUBE_COLUMN.create(bookshelf, textures, gen.modelOutput);
+
+        gen.blockStateOutput.accept(BlockModelGenerators.createSimpleBlock(
+                bookshelf, BlockModelGenerators.plainVariant(model)));
+        gen.registerSimpleItemModel(bookshelf, model);
     }
 
     public static void generateBalloonMushroomSet(
@@ -146,6 +157,7 @@ public class EdenCustomBlocksHandler {
         DatagenHelpers.createComposter(gen, wood.composter);
         DatagenHelpers.createChest(gen, wood.chest, wood.planks, MOD_ID, wood.baseName + "_chest");
         DatagenHelpers.createLadder(gen, wood.ladder);
+        createBookshelf(gen, wood.bookshelf, wood.planks);
     }
 
     private static VariantMutator xRot(Quadrant q) {

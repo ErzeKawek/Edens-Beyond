@@ -57,6 +57,7 @@ public class Wood {
         public final Block craftingTable;
         public final Block barrel;
         public final Block composter;
+        public final Block bookshelf;
         // public final Block barStool;
         // public final Block taburet;
         // public final Block chair;
@@ -492,6 +493,26 @@ public class Wood {
                     )
             );
 
+            bookshelf = UnifiedRegistry.registerSpecialBlockItem(
+                    MOD_ID,
+                    baseName + "_bookshelf",
+                    settings -> new Block(
+                            settings.mapColor(planks.defaultMapColor())
+                                    .instrument(NoteBlockInstrument.BASS)
+                                    .strength(1.5F)
+                                    .sound(SoundType.WOOD)
+                                    .ignitedByLava()
+                    ),
+                    (block, id) -> new BlockItem(
+                            block,
+                            new Item.Properties()
+                                    .setId(id.item())
+                                    .useBlockDescriptionPrefix()
+                                    .requiredFeatures(block.requiredFeatures())
+                                    .cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS)
+                    )
+            );
+
             for (Block block : Arrays.asList(log, strippedLog, wood, strippedWood)) {
                 FlammableBlockRegistry.getDefaultInstance().add(block, 5, 5);
             }
@@ -499,6 +520,7 @@ public class Wood {
                 FlammableBlockRegistry.getDefaultInstance().add(block, 5, 20);
             }
             FlammableBlockRegistry.getDefaultInstance().add(shelf, 30, 20);
+            FlammableBlockRegistry.getDefaultInstance().add(bookshelf, 30, 20);
 
             blocks = Arrays.asList(
                     log,
@@ -521,7 +543,8 @@ public class Wood {
                     chest,
                     craftingTable,
                     barrel,
-                    composter
+                    composter,
+                    bookshelf
             );
         }
 

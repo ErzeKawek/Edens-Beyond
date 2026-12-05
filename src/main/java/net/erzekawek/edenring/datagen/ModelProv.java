@@ -61,7 +61,9 @@ public class ModelProv extends FabricModelProvider {
     public void generateItemModels(ItemModelGenerators itemModelGenerator){
         for (Item item : Arrays.asList(
                 EdenBlocks.ALAESPES.asItem(),
-                EdenBlocks.AQUATUS_SAPLING.asItem()
+                EdenBlocks.AQUATUS_SAPLING.asItem(),
+                EdenBlocks.AURITIS_MATERIAL.sign.asItem(),
+                EdenBlocks.AURITIS_MATERIAL.hangingSign.asItem()
         )) {
             itemModelGenerator.generateFlatItem(item, ModelTemplates.FLAT_ITEM);
         }

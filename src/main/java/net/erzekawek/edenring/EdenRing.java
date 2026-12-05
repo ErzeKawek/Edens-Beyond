@@ -1,9 +1,6 @@
 package net.erzekawek.edenring;
 
-import net.erzekawek.edenring.registry.EdenBlockEntities;
-import net.erzekawek.edenring.registry.EdenBlocks;
-import net.erzekawek.edenring.registry.EdenFeatures;
-import net.erzekawek.edenring.registry.EdenTags;
+import net.erzekawek.edenring.registry.*;
 import net.fabricmc.api.ModInitializer;
 
 import net.minecraft.core.registries.Registries;
@@ -31,6 +28,7 @@ public class EdenRing implements ModInitializer {
 		EdenBlockEntities.init();
 		EdenFeatures.register();
 		EdenTags.init();
+		EdenItemGroup.initialize();
 		LOGGER.info("Hello Fabric world!");
 	}
 

@@ -44,6 +44,11 @@ public class EdenBlockTagProvider extends FabricTagsProvider.BlockTagsProvider {
 
                 );
 
+        builder(BlockTags.ENCHANTMENT_POWER_PROVIDER)
+                .add(
+                        EdenBlocks.AURITIS_MATERIAL.bookshelf.properties().blockIdOrThrow()
+                );
+
         builder(BlockTags.SUPPORTS_VEGETATION).add(
                 EdenBlocks.EDEN_GRASS_BLOCK.properties().blockIdOrThrow()
         );
