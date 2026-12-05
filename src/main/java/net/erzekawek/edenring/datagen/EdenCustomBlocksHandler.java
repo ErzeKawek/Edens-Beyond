@@ -5,8 +5,6 @@ import net.erzekawek.edenring.EdenRing;
 import net.erzekawek.edenring.blocks.BalloonMushroomStemBlock;
 import net.erzekawek.edenring.blocks.BranchBlock;
 import net.erzekawek.edenring.blocks.EdenBlockProperties.*;
-import net.erzekawek.edenring.blocks.complex.Wood;
-import net.erzekawek.edenring.registry.EdenBlocks;
 import net.erzekawek.veyl.datagen.DatagenHelpers;
 import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.MultiVariant;
@@ -104,28 +102,6 @@ public class EdenCustomBlocksHandler {
         state.with(BlockModelGenerators.condition().term(BalloonMushroomStemBlock.BALLOON_MUSHROOM_STEM, value), variant);
     }
 
-    public static void generateWoodM(
-            BlockModelGenerators gen,
-            Wood.WoodSet wood
-    ) {
-        gen.woodProvider(wood.log).log(wood.log).wood(wood.wood);
-        gen.woodProvider(wood.strippedLog).log(wood.strippedLog)
-                .wood(wood.strippedWood);
-        gen.family(wood.planks).stairs(wood.stairs)
-                .slab(wood.slab).fence(wood.fence).fenceGate(wood.gate).button(wood.button)
-                .pressurePlate(wood.pressurePlate);
-        //blockModelGenerator.family(wood.strippedLog).sign(wood.sign).hangingSign(wood.hangingSign);
-        gen.createDoor(wood.door);
-        gen.createTrapdoor(wood.trapdoor);
-        gen.createShelf(wood.shelf, wood.strippedLog);
-        gen.createCraftingTableLike(wood.craftingTable, wood.planks, TextureMapping::craftingTable);
-        DatagenHelpers.createBarrel(gen, wood.barrel);
-        DatagenHelpers.createComposter(gen, wood.composter);
-        DatagenHelpers.createChest(gen, wood.chest, wood.planks, MOD_ID, wood.baseName + "_chest");
-        DatagenHelpers.createLadder(gen, wood.ladder);
-        createBookshelf(gen, wood.bookshelf, wood.planks);
-    }
-
     public static void createBookshelf(BlockModelGenerators gen, Block bookshelf, Block planks) {
         TextureMapping textures = new TextureMapping()
                 .put(TextureSlot.SIDE, new Material(ModelLocationUtils.getModelLocation(bookshelf)))
@@ -136,28 +112,6 @@ public class EdenCustomBlocksHandler {
         gen.blockStateOutput.accept(BlockModelGenerators.createSimpleBlock(
                 bookshelf, BlockModelGenerators.plainVariant(model)));
         gen.registerSimpleItemModel(bookshelf, model);
-    }
-
-    public static void generateBalloonMushroomSet(
-            BlockModelGenerators gen,
-            Wood.WoodSet wood
-    ) {
-        gen.woodProvider(wood.log).log(wood.log).wood(wood.wood);
-        gen.woodProvider(wood.strippedLog).log(wood.strippedLog)
-                .wood(wood.strippedWood);
-        gen.family(wood.planks).stairs(wood.stairs)
-                .slab(wood.slab).fence(wood.fence).fenceGate(wood.gate).button(wood.button)
-                .pressurePlate(wood.pressurePlate);
-        //blockModelGenerator.family(wood.strippedLog).sign(wood.sign).hangingSign(wood.hangingSign);
-        gen.createDoor(wood.door);
-        gen.createTrapdoor(wood.trapdoor);
-        gen.createShelf(wood.shelf, wood.strippedLog);
-        gen.createCraftingTableLike(wood.craftingTable, wood.planks, TextureMapping::craftingTable);
-        DatagenHelpers.createBarrel(gen, wood.barrel);
-        DatagenHelpers.createComposter(gen, wood.composter);
-        DatagenHelpers.createChest(gen, wood.chest, wood.planks, MOD_ID, wood.baseName + "_chest");
-        DatagenHelpers.createLadder(gen, wood.ladder);
-        createBookshelf(gen, wood.bookshelf, wood.planks);
     }
 
     private static VariantMutator xRot(Quadrant q) {

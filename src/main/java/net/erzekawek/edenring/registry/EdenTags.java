@@ -1,7 +1,7 @@
 package net.erzekawek.edenring.registry;
 
 import net.erzekawek.edenring.EdenRing;
-import net.erzekawek.edenring.blocks.complex.Wood;
+import net.erzekawek.veyl.blocks.types.SimpleWood;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
@@ -28,7 +28,7 @@ public class EdenTags {
 
     public static void init() {
 
-        for (Wood.WoodSet wood : Arrays.asList(
+        for (SimpleWood.SimpleWoodset wood : Arrays.asList(
                 EdenBlocks.AURITIS_MATERIAL
         )) {
             LOG_TAGS.put(

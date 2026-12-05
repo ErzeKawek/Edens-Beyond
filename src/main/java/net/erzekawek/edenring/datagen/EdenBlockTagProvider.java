@@ -1,8 +1,8 @@
 package net.erzekawek.edenring.datagen;
 
-import net.erzekawek.edenring.blocks.complex.Wood;
 import net.erzekawek.edenring.registry.EdenBlocks;
 import net.erzekawek.edenring.registry.EdenTags;
+import net.erzekawek.veyl.blocks.types.SimpleWood;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagsProvider;
 import net.minecraft.core.HolderLookup;
@@ -46,14 +46,14 @@ public class EdenBlockTagProvider extends FabricTagsProvider.BlockTagsProvider {
 
         builder(BlockTags.ENCHANTMENT_POWER_PROVIDER)
                 .add(
-                        EdenBlocks.AURITIS_MATERIAL.bookshelf.properties().blockIdOrThrow()
+                        EdenBlocks.AURITIS_MATERIAL_EXTRAS.bookshelf.properties().blockIdOrThrow()
                 );
 
         builder(BlockTags.SUPPORTS_VEGETATION).add(
                 EdenBlocks.EDEN_GRASS_BLOCK.properties().blockIdOrThrow()
         );
 
-        for (Wood.WoodSet wood : Arrays.asList(
+        for (SimpleWood.SimpleWoodset wood : Arrays.asList(
                 EdenBlocks.AURITIS_MATERIAL
         )) {
             for (Block block : wood.blocks) {
@@ -84,9 +84,10 @@ public class EdenBlockTagProvider extends FabricTagsProvider.BlockTagsProvider {
             builder(BlockTags.WALL_SIGNS).add(wood.wallSign.properties().blockIdOrThrow());
             builder(BlockTags.CEILING_HANGING_SIGNS).add(wood.hangingSign.properties().blockIdOrThrow());
             builder(BlockTags.WALL_HANGING_SIGNS).add(wood.wallHangingSign.properties().blockIdOrThrow());
-            builder(BlockTags.CLIMBABLE).add(wood.ladder.properties().blockIdOrThrow());
             builder(BlockTags.WOODEN_SHELVES).add(wood.shelf.properties().blockIdOrThrow());
         }
+
+        builder(BlockTags.CLIMBABLE).add(EdenBlocks.AURITIS_MATERIAL_EXTRAS.ladder.properties().blockIdOrThrow());
 
         builder(BlockTags.MINEABLE_WITH_SHOVEL)
                 .add(

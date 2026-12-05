@@ -2,11 +2,12 @@ package net.erzekawek.edenring.registry;
 
 import com.google.common.collect.Maps;
 import net.erzekawek.edenring.blocks.*;
-import net.erzekawek.edenring.blocks.complex.Wood.WoodSet;
 import net.erzekawek.edenring.item.BalloonMushroomBlockItem;
 import net.erzekawek.edenring.world.features.plants.AquatusFeature;
 import net.erzekawek.veyl.blocks.CDoublePlantBlock;
 import net.erzekawek.veyl.blocks.CustomCTBlock;
+import net.erzekawek.veyl.blocks.types.ExtraWoodBlocks;
+import net.erzekawek.veyl.blocks.types.SimpleWood;
 import net.erzekawek.veyl.utils.registry.UnifiedRegistry;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.item.BlockItem;
@@ -62,7 +63,8 @@ public class EdenBlocks {
             settings -> new FlowerPotBlock(AQUATUS_SAPLING, applyFlowerPotSettings(settings.setId(settings.blockId()))),
             false
     );
-    public static final WoodSet AURITIS_MATERIAL = new WoodSet("auritis", MapColor.COLOR_BROWN, MapColor.COLOR_YELLOW);
+    public static final SimpleWood.SimpleWoodset AURITIS_MATERIAL = new SimpleWood.SimpleWoodset(MOD_ID, "auritis", MapColor.COLOR_BROWN, MapColor.COLOR_YELLOW);
+    public static final ExtraWoodBlocks.Extras AURITIS_MATERIAL_EXTRAS = new ExtraWoodBlocks.Extras(MOD_ID, "auritis", MapColor.COLOR_YELLOW);
     public static Block AURITIS_LEAVES = UnifiedRegistry.registerSpecialBlockItem(
             MOD_ID,
             "auritis_leaves",

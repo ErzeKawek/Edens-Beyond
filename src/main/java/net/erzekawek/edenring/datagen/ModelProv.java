@@ -1,6 +1,5 @@
 package net.erzekawek.edenring.datagen;
 
-import net.erzekawek.edenring.blocks.complex.Wood;
 import net.erzekawek.edenring.registry.EdenBlocks;
 import net.erzekawek.veyl.datagen.ConnectedTextures;
 import net.erzekawek.veyl.datagen.DatagenHelpers;
@@ -28,7 +27,8 @@ public class ModelProv extends FabricModelProvider {
 
         gen.createTrivialCube(EdenBlocks.AURITIS_LEAVES);
 
-        EdenCustomBlocksHandler.generateWoodM(gen, EdenBlocks.AURITIS_MATERIAL);
+        DatagenHelpers.createWoodModels(gen, EdenBlocks.AURITIS_MATERIAL);
+        DatagenHelpers.createExtraWoodModels(MOD_ID, gen, EdenBlocks.AURITIS_MATERIAL, EdenBlocks.AURITIS_MATERIAL_EXTRAS);
 
         gen.createAxisAlignedPillarBlock(EdenBlocks.GRAVILITE_BLOCK, TexturedModel.COLUMN);
         gen.createAxisAlignedPillarBlock(EdenBlocks.AQUATUS_BLOCK, TexturedModel.COLUMN);

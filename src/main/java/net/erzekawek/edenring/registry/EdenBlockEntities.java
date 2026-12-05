@@ -1,11 +1,8 @@
 package net.erzekawek.edenring.registry;
 
+import net.erzekawek.veyl.blocks.vanillabases.*;
 import net.erzekawek.edenring.EdenRing;
-import net.erzekawek.edenring.blocks.bases.Barrel;
-import net.erzekawek.edenring.blocks.bases.Chest;
 import net.erzekawek.edenring.blocks.entities.EdenPortalBlockEntity;
-import net.erzekawek.edenring.blocks.bases.Signs.*;
-import net.erzekawek.edenring.blocks.bases.Shelf;
 import net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -13,20 +10,20 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 
 public class EdenBlockEntities {
-    public static final BlockEntityType<EdenSignBlockEntity> SIGN = Registry.register(
+    public static final BlockEntityType<Signs.VeylSignBlockEntity> SIGN = Registry.register(
             BuiltInRegistries.BLOCK_ENTITY_TYPE,
             EdenRing.of("sign"),
             FabricBlockEntityTypeBuilder.create(
-                    EdenSignBlockEntity::new,
+                    Signs.VeylSignBlockEntity::new,
                     EdenBlocks.AURITIS_MATERIAL.sign,
                     EdenBlocks.AURITIS_MATERIAL.wallSign
             ).build(null));
 
-    public static final BlockEntityType<EdenHangingSignBlockEntity> HANGING_SIGN = Registry.register(
+    public static final BlockEntityType<Signs.VeylHangingSignBlockEntity> HANGING_SIGN = Registry.register(
             BuiltInRegistries.BLOCK_ENTITY_TYPE,
             EdenRing.of("hanging_sign"),
             FabricBlockEntityTypeBuilder.create(
-                    EdenHangingSignBlockEntity::new,
+                    Signs.VeylHangingSignBlockEntity::new,
                     EdenBlocks.AURITIS_MATERIAL.hangingSign,
                     EdenBlocks.AURITIS_MATERIAL.wallHangingSign
             ).build(null));
@@ -44,7 +41,7 @@ public class EdenBlockEntities {
             EdenRing.of("chest"),
             FabricBlockEntityTypeBuilder.create(
                     Chest.Entity::new,
-                    EdenBlocks.AURITIS_MATERIAL.chest
+                    EdenBlocks.AURITIS_MATERIAL_EXTRAS.chest
             ).build(null)
     );
 
@@ -53,7 +50,7 @@ public class EdenBlockEntities {
             EdenRing.of("barrel"),
             FabricBlockEntityTypeBuilder.create(
                     Barrel.Entity::new,
-                    EdenBlocks.AURITIS_MATERIAL.barrel
+                    EdenBlocks.AURITIS_MATERIAL_EXTRAS.barrel
             ).build(null)
     );
 

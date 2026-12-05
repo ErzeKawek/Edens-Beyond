@@ -2,10 +2,7 @@
 	"required": true,
 	"package": "net.erzekawek.edenring.mixin",
 	"compatibilityLevel": "JAVA_25",
-	"mixins": [
-		"ChestRenderStateMixin",
-		"ChestRendererMixin"
-	],
+	"mixins": [],
 	"injectors": {
 		"defaultRequire": 1
 	},
