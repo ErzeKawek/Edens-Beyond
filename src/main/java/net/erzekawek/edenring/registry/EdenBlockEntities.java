@@ -19,7 +19,9 @@ public class EdenBlockEntities {
             FabricBlockEntityTypeBuilder.create(
                     EdenSignBlockEntity::new,
                     EdenBlocks.AURITIS_MATERIAL.sign,
-                    EdenBlocks.AURITIS_MATERIAL.wallSign
+                    EdenBlocks.AURITIS_MATERIAL.wallSign,
+                    EdenBlocks.BALLOON_MUSHROOM_MATERIAL.sign,
+                    EdenBlocks.BALLOON_MUSHROOM_MATERIAL.wallSign
             ).build(null));
 
     public static final BlockEntityType<EdenHangingSignBlockEntity> HANGING_SIGN = Registry.register(
@@ -28,7 +30,9 @@ public class EdenBlockEntities {
             FabricBlockEntityTypeBuilder.create(
                     EdenHangingSignBlockEntity::new,
                     EdenBlocks.AURITIS_MATERIAL.hangingSign,
-                    EdenBlocks.AURITIS_MATERIAL.wallHangingSign
+                    EdenBlocks.AURITIS_MATERIAL.wallHangingSign,
+                    EdenBlocks.BALLOON_MUSHROOM_MATERIAL.hangingSign,
+                    EdenBlocks.BALLOON_MUSHROOM_MATERIAL.wallHangingSign
             ).build(null));
 
     public static final BlockEntityType<Shelf.Entity> SHELF = Registry.register(
@@ -36,7 +40,8 @@ public class EdenBlockEntities {
             EdenRing.of("shelf"),
             FabricBlockEntityTypeBuilder.create(
                     Shelf.Entity::new,
-                    EdenBlocks.AURITIS_MATERIAL.shelf
+                    EdenBlocks.AURITIS_MATERIAL.shelf,
+                    EdenBlocks.BALLOON_MUSHROOM_MATERIAL.shelf
             ).build(null));
 
     public static final BlockEntityType<Chest.Entity> CHEST = Registry.register(
@@ -44,7 +49,8 @@ public class EdenBlockEntities {
             EdenRing.of("chest"),
             FabricBlockEntityTypeBuilder.create(
                     Chest.Entity::new,
-                    EdenBlocks.AURITIS_MATERIAL.chest
+                    EdenBlocks.AURITIS_MATERIAL.chest,
+                    EdenBlocks.BALLOON_MUSHROOM_MATERIAL.chest
             ).build(null)
     );
 
@@ -53,7 +59,8 @@ public class EdenBlockEntities {
             EdenRing.of("barrel"),
             FabricBlockEntityTypeBuilder.create(
                     Barrel.Entity::new,
-                    EdenBlocks.AURITIS_MATERIAL.barrel
+                    EdenBlocks.AURITIS_MATERIAL.barrel,
+                    EdenBlocks.BALLOON_MUSHROOM_MATERIAL.barrel
             ).build(null)
     );
 

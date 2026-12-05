@@ -62,7 +62,7 @@ public class EdenBlocks {
             settings -> new FlowerPotBlock(AQUATUS_SAPLING, applyFlowerPotSettings(settings.setId(settings.blockId()))),
             false
     );
-    public static final WoodSet AURITIS_MATERIAL = new WoodSet("auritis", MapColor.COLOR_BROWN, MapColor.COLOR_YELLOW);
+
     public static Block AURITIS_LEAVES = UnifiedRegistry.registerSpecialBlockItem(
             MOD_ID,
             "auritis_leaves",
@@ -96,6 +96,9 @@ public class EdenBlocks {
 
     public static final Map<DyeColor, Block> MYCOTIC_LANTERN_COLORED = Maps.newEnumMap(DyeColor.class);
     public static final Map<DyeColor, Block> BALLOON_MUSHROOM_SPOROCARP_COLORED = Maps.newEnumMap(DyeColor.class);
+
+    public static final WoodSet AURITIS_MATERIAL = new WoodSet("auritis", MapColor.COLOR_BROWN, MapColor.COLOR_YELLOW);
+    public static final WoodSet BALLOON_MUSHROOM_MATERIAL = new WoodSet("balloon_mushroom", MapColor.COLOR_BROWN, MapColor.COLOR_YELLOW);
 
     static {
         for (int i = 0; i < 16; i++) {

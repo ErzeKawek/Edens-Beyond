@@ -1,9 +1,7 @@
 package net.erzekawek.edenring.datagen;
 
-import net.erzekawek.edenring.blocks.complex.Wood;
 import net.erzekawek.edenring.registry.EdenBlocks;
 import net.erzekawek.veyl.datagen.ConnectedTextures;
-import net.erzekawek.veyl.datagen.DatagenHelpers;
 import net.fabricmc.fabric.api.client.datagen.v1.provider.FabricModelProvider;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.minecraft.client.data.models.BlockModelGenerators;
@@ -14,8 +12,6 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Item;
 
 import java.util.Arrays;
-
-import static net.erzekawek.edenring.EdenRing.MOD_ID;
 
 public class ModelProv extends FabricModelProvider {
 
@@ -28,7 +24,8 @@ public class ModelProv extends FabricModelProvider {
 
         gen.createTrivialCube(EdenBlocks.AURITIS_LEAVES);
 
-        EdenCustomBlocksHandler.generateWoodM(gen, EdenBlocks.AURITIS_MATERIAL);
+        EdenCustomBlocksHandler.generateWoodModels(gen, EdenBlocks.AURITIS_MATERIAL);
+        EdenCustomBlocksHandler.generateBalloonMushroomModels(gen, EdenBlocks.BALLOON_MUSHROOM_MATERIAL);
 
         gen.createAxisAlignedPillarBlock(EdenBlocks.GRAVILITE_BLOCK, TexturedModel.COLUMN);
         gen.createAxisAlignedPillarBlock(EdenBlocks.AQUATUS_BLOCK, TexturedModel.COLUMN);
@@ -61,9 +58,7 @@ public class ModelProv extends FabricModelProvider {
     public void generateItemModels(ItemModelGenerators itemModelGenerator){
         for (Item item : Arrays.asList(
                 EdenBlocks.ALAESPES.asItem(),
-                EdenBlocks.AQUATUS_SAPLING.asItem(),
-                EdenBlocks.AURITIS_MATERIAL.sign.asItem(),
-                EdenBlocks.AURITIS_MATERIAL.hangingSign.asItem()
+                EdenBlocks.AQUATUS_SAPLING.asItem()
         )) {
             itemModelGenerator.generateFlatItem(item, ModelTemplates.FLAT_ITEM);
         }

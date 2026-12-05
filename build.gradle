@@ -50,6 +50,7 @@ dependencies {
 	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
 
 	implementation "com.github.ErzeKawek:Veyl:${project.veyl_version}"
+	include "com.github.ErzeKawek:Veyl:${project.veyl_version}"
 	compileOnly("com.terraformersmc:modmenu:${project.modmenu_version}")
 	runtimeOnly("com.terraformersmc:modmenu:${project.modmenu_version}")
 
